@@ -11,7 +11,7 @@ export default function Menu() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetch('https://the-grill-backend.onrender.com/')
+    fetch('https://the-grill-backend.onrender.com/api/menu')
       .then(res => res.json())
       .then(data => {
         setMenuData(data);
@@ -65,7 +65,7 @@ export default function Menu() {
     const orderTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
 
     try {
-      const response = await fetch('https://the-grill-backend.onrender.com/', {
+      const response = await fetch('https://the-grill-backend.onrender.com/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: cart, total: orderTotal })
